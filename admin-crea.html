@@ -252,7 +252,7 @@
               <summary>Altro: sottotitolo, WhatsApp, nota, etichetta</summary>
               <div class="row">
                 <div class="field"><label for="e-sub">Sottotitolo / artista</label><input id="e-sub" data-k="sub" placeholder="Mago Daniel"></div>
-                <div class="field"><label for="e-wa">Link WhatsApp prenotazioni</label><input id="e-wa" data-k="wa" placeholder="https://wa.me/39…"></div>
+                <div class="field"><label for="e-wa">WhatsApp diverso dal solito</label><input id="e-wa" data-k="wa" placeholder="vuoto = numero predefinito"><div class="help">Solo se questo evento usa un altro numero. Il predefinito si imposta in Impostazioni.</div></div>
               </div>
               <div class="row">
                 <div class="field"><label for="e-n">Nota</label><input id="e-n" data-k="n" placeholder="Sold Out! · 150+ partecipanti"><div class="help">Badge nella scheda dell'evento passato.</div></div>
@@ -333,6 +333,11 @@
       <!-- ═══ IMPOSTAZIONI ═══ -->
       <section id="area-impostazioni" data-area="impostazioni" hidden>
         <div class="page-head"><h1>Impostazioni</h1></div>
+        <div class="card">
+          <h2>Prenotazioni WhatsApp</h2><p class="sub">Numero usato dal pulsante «Prenota» di tutti gli eventi</p>
+          <div class="field"><label for="settings-wa">Numero WhatsApp predefinito</label><input id="settings-wa" placeholder="340 2231735" oninput="$('settings-wa-out').textContent=waPreview(this.value)">
+            <div class="help" id="settings-wa-out"></div></div>
+        </div>
         <div class="card">
           <h2>Modulo contatti</h2><p class="sub">Dove arrivano i messaggi scritti dal sito</p>
           <div class="field"><label for="formspree">Indirizzo Formspree</label><input id="formspree" placeholder="https://formspree.io/f/…"><div class="help">Se vuoto, il modulo apre il programma di posta del visitatore.</div></div>
@@ -659,6 +664,8 @@ function populateAll() {
   renderEventList();
   populateTexts();
   val('formspree', DATA.settings.formspreeUrl);
+  val('settings-wa', DATA.settings.whatsapp);
+  $('settings-wa-out').textContent = waPreview(DATA.settings.whatsapp);
   val('cld-cloud', CLD.cloud); val('cld-preset', CLD.preset);
   renderCldStatus();
 }
@@ -971,6 +978,7 @@ function collectTexts() {
   Object.assign(D.footer, { email: get('footer-email'), quote: getRich('footer-quote'),
     socials: [{ icon: 'facebook', url: get('social-fb') }, { icon: 'instagram', url: get('social-ig') }].filter(s => s.url).concat(others) });
   D.settings.formspreeUrl = get('formspree');
+  D.settings.whatsapp = get('settings-wa');
 }
 
 function setHeroHeight(v, silent) {
@@ -997,6 +1005,15 @@ async function uploadHeroBg(files) {
 }
 
 /* ═══ IMPOSTAZIONI ═════════════════════════════════════════════════════════════ */
+/* Stessa normalizzazione di waLink() in index.html: mostra il numero che userà il sito */
+function waPreview(raw) {
+  raw = (raw || '').trim();
+  if (!raw) return 'Vuoto: il pulsante WhatsApp non compare (resta solo l\'email).';
+  if (/^https?:/i.test(raw)) return 'Link usato così com\'è: ' + raw;
+  let n = raw.replace(/\D/g, '').replace(/^00/, '');
+  if (n.length === 10 && n.startsWith('3')) n = '39' + n;
+  return n.length >= 8 ? `Il pulsante aprirà WhatsApp verso +${n} con il messaggio «Ciao! Vorrei prenotare per …»` : '⚠️ Numero non valido';
+}
 function renderCldStatus() {
   const el = $('cld-status'), ok = useCloudinary();
   el.textContent = ok ? `Attivo: ${CLD.cloud} · preset «${CLD.preset}»` : 'Non configurato: foto su GitHub (max 5MB), niente video';

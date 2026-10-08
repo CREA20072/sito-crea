@@ -463,6 +463,17 @@
             const p = parseISO(e.date);
             return `${cap(GIORNI[p.wd])} ${p.d} ${MESI[p.m - 1]} ${p.y}${e.time ? ' – ore ' + e.time : ''}`;
         }
+        /* Link WhatsApp per prenotare: numero dell'evento oppure quello predefinito (Impostazioni).
+         * Accetta "340 2231735", "+39 340…" o un link wa.me; aggiunge il messaggio già scritto. */
+        function waLink(raw, title) {
+            raw = (raw || '').trim();
+            if (!raw) return '';
+            const text = encodeURIComponent(`Ciao! Vorrei prenotare per «${title}»`);
+            if (/^https?:/i.test(raw)) return raw.includes('text=') ? raw : raw + (raw.includes('?') ? '&' : '?') + 'text=' + text;
+            let n = raw.replace(/\D/g, '').replace(/^00/, '');
+            if (n.length === 10 && n.startsWith('3')) n = '39' + n;      // cellulare italiano senza prefisso
+            return n.length >= 8 ? `https://wa.me/${n}?text=${text}` : '';
+        }
         /* Compatibilità col vecchio formato "archive" (evita pagine vuote durante il cambio, finché la cache non si aggiorna) */
         const getEvents = D => Array.isArray(D.events) ? D.events : (D.archive || []);
         function splitEvents(D) {
@@ -768,9 +779,10 @@
                         </div>`;
                     // Popola modal prenotazione
                     document.getElementById('booking-event-title').textContent = ev.t;
-                    document.getElementById('booking-wa').href   = ev.wa || '#';
+                    const wa = waLink(ev.wa || D.settings?.whatsapp, ev.t);
+                    document.getElementById('booking-wa').href   = wa || '#';
                     document.getElementById('booking-mail').href = `mailto:${D.footer.email}?subject=Prenotazione%20${encodeURIComponent(ev.t)}`;
-                    if (!ev.wa) document.getElementById('booking-wa').style.display = 'none';
+                    if (!wa) document.getElementById('booking-wa').style.display = 'none';
                 } else {
                     // Nessun evento in evidenza — mostra placeholder
                     document.getElementById('featured-event-header').style.display = 'none';
