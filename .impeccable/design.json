@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-26T12:00:00+01:00",
+  "title": "Design System: CREA 20072",
+  "extensions": {
+    "colorMeta": {
+      "honey":        { "role": "primary", "displayName": "Miele d'Alveare", "tonalRamp": ["#3D2C00", "#5C4300", "#8A6400", "#C28D00", "#E3A500", "#F2C64D", "#F9E3A3", "#FFF8E6"] },
+      "honey-deep":   { "role": "primary", "displayName": "Miele Scuro" },
+      "honey-ink":    { "role": "primary", "displayName": "Miele Inchiostro" },
+      "honey-wash":   { "role": "primary", "displayName": "Velo di Miele" },
+      "night-ink":    { "role": "neutral", "displayName": "Inchiostro Notte" },
+      "slate-ink":    { "role": "neutral", "displayName": "Ardesia", "tonalRamp": ["#0F151B", "#1F2933", "#323F4B", "#52606D", "#6B7280", "#9AA5B1", "#CBD2D9", "#F5F7FA"] },
+      "muted-slate":  { "role": "neutral", "displayName": "Ardesia Tenue" },
+      "hive-paper":   { "role": "neutral", "displayName": "Carta d'Alveare" },
+      "white":        { "role": "neutral", "displayName": "Bianco" },
+      "night":        { "role": "neutral", "displayName": "Notte" },
+      "night-muted":  { "role": "neutral", "displayName": "Notte Tenue" }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display", "purpose": "Titolo dell'hero e dell'evento in evidenza; massimo due righe." },
+      "headline": { "displayName": "Headline", "purpose": "Titoli di sezione." },
+      "title":    { "displayName": "Title", "purpose": "Titoli di card evento e voci del decalogo." },
+      "lead":     { "displayName": "Lead", "purpose": "Frase sotto l'hero e testo Chi siamo." },
+      "body":     { "displayName": "Body", "purpose": "Testo da leggere; mai sotto 16px." },
+      "label":    { "displayName": "Label", "purpose": "Date, categorie, nomi dei campi; mai sotto 12px." }
+    },
+    "shadows": [
+      { "name": "sticky-bar", "value": "0 -4px 6px -1px rgba(0,0,0,0.1)", "purpose": "Barra Prenota fissa in basso su mobile." },
+      { "name": "nav-scrolled", "value": "0 10px 15px -3px rgba(0,0,0,0.1)", "purpose": "Navigazione dopo 30px di scroll." },
+      { "name": "card-hover", "value": "0 20px 40px rgba(0,0,0,0.12)", "purpose": "Card evento al passaggio del mouse, con sollevamento di 6px." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "ease", "purpose": "Transizioni di colore e sollevamento (0.3s)." },
+      { "name": "fade-up", "value": "opacity .8s ease, transform .8s ease (translateY 30px → 0)", "purpose": "Entrata dei contenuti dell'hero; disattivata con prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bottone primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'unica azione principale della schermata: Prenota, Invia, Seguici.",
+      "html": "<button class=\"ds-btn-primary\">Prenota il tuo posto</button>",
+      "css": ".ds-btn-primary { background:#E3A500; color:#111111; font-family:Montserrat,system-ui,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:14px; padding:16px 40px; min-height:52px; border:none; border-radius:999px; cursor:pointer; transition:background-color .3s, transform .3s; } .ds-btn-primary:hover { background:#C28D00; transform:translateY(-2px); } .ds-btn-primary:focus-visible { outline:3px solid #111111; outline-offset:2px; } .ds-btn-primary:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Bottone secondario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Azioni affiancate a quella principale (secondo social, Mostra altri eventi).",
+      "html": "<button class=\"ds-btn-secondary\">Seguici su Instagram</button>",
+      "css": ".ds-btn-secondary { background:#FFFFFF; color:#1F2933; font-family:Montserrat,system-ui,sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.05em; padding:10px 22px; min-height:44px; border:1px solid #E5E7EB; border-radius:999px; cursor:pointer; transition:border-color .3s, color .3s; } .ds-btn-secondary:hover { border-color:#8A6400; color:#8A6400; } .ds-btn-secondary:focus-visible { outline:3px solid #111111; outline-offset:2px; }"
+    },
+    {
+      "name": "Filtro categoria",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Filtri dell'archivio eventi; l'attivo è miele con testo scuro.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-active\" aria-pressed=\"true\">Tutti</button><button class=\"ds-chip\" aria-pressed=\"false\">Famiglie</button><button class=\"ds-chip\" aria-pressed=\"false\">Tradizioni</button></div>",
+      "css": ".ds-chips { display:flex; gap:12px; flex-wrap:wrap; } .ds-chip { background:#FFFFFF; color:#1F2933; font-family:Montserrat,system-ui,sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:10px 22px; min-height:44px; border:1px solid #E5E7EB; border-radius:999px; cursor:pointer; transition:background-color .3s, color .3s, border-color .3s; } .ds-chip:hover { border-color:#8A6400; color:#8A6400; } .ds-chip-active, .ds-chip-active:hover { background:#E3A500; border-color:#E3A500; color:#111111; } .ds-chip:focus-visible { outline:3px solid #111111; outline-offset:2px; }"
+    },
+    {
+      "name": "Card evento",
+      "kind": "card",
+      "refersTo": "card-event",
+      "description": "Evento passato in archivio: foto vera in alto, data, titolo, una riga.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><p class=\"ds-card-date\">Gennaio 2026</p><h3 class=\"ds-card-title\">Falò di Sant'Antonio</h3><p class=\"ds-card-desc\">La tradizione che scalda l'inverno.</p><p class=\"ds-card-meta\">150+ partecipanti</p></div></a>",
+      "css": ".ds-card { display:block; width:320px; background:#FFFFFF; border-radius:20px; overflow:hidden; text-decoration:none; color:#1F2933; font-family:Montserrat,system-ui,sans-serif; transition:transform .3s, box-shadow .3s; } .ds-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.12); } .ds-card:focus-visible { outline:3px solid #111111; outline-offset:3px; } .ds-card-img { aspect-ratio:4/3; background:#3D2C00; } .ds-card-body { padding:24px 28px 28px; } .ds-card-date { margin:0 0 6px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8A6400; } .ds-card-title { margin:0; font-size:20px; font-weight:700; line-height:1.2; color:#1F2933; } .ds-card-desc { margin:8px 0 0; font-size:16px; line-height:1.6; color:#1F2933; } .ds-card-meta { margin:16px 0 0; font-size:12px; font-weight:700; color:#6B7280; }"
+    },
+    {
+      "name": "Badge data",
+      "kind": "custom",
+      "refersTo": "date-badge",
+      "description": "Firma del prossimo appuntamento, sulla foto dell'evento in evidenza.",
+      "html": "<div class=\"ds-date\"><span class=\"ds-date-d\">17</span><span class=\"ds-date-m\">OTT</span></div>",
+      "css": ".ds-date { display:inline-flex; flex-direction:column; align-items:center; min-width:70px; padding:12px 10px; background:#E3A500; color:#111111; border-radius:12px; font-family:Montserrat,system-ui,sans-serif; } .ds-date-d { font-size:30px; font-weight:800; line-height:1; } .ds-date-m { margin-top:4px; font-size:12px; font-weight:700; letter-spacing:.08em; }"
+    },
+    {
+      "name": "Campo form (fondo notte)",
+      "kind": "input",
+      "refersTo": "input-dark",
+      "description": "Campi del form contatti nel footer nero.",
+      "html": "<div class=\"ds-field-wrap\"><label class=\"ds-label\" for=\"ds-nome\">Nome</label><input class=\"ds-input\" id=\"ds-nome\" placeholder=\"Il tuo nome\"></div>",
+      "css": ".ds-field-wrap { background:#000000; padding:24px; font-family:Montserrat,system-ui,sans-serif; } .ds-label { display:block; margin-bottom:8px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#A1A1AA; } .ds-input { width:100%; box-sizing:border-box; background:#1A1A1A; color:#FFFFFF; border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:16px; font-family:inherit; font-size:16px; transition:border-color .3s, background-color .3s; } .ds-input::placeholder { color:rgba(255,255,255,.6); } .ds-input:focus { outline:none; border-color:#E3A500; background:#262626; }"
+    },
+    {
+      "name": "Navigazione",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Barra in alto: logo e nome, quattro link, social.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">CREA 20072</span><div class=\"ds-nav-links\"><a href=\"#\">Chi siamo</a><a href=\"#\">Decalogo</a><a href=\"#\">Eventi</a><a href=\"#\">Contatti</a></div></nav>",
+      "css": ".ds-nav { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; background:rgba(255,255,255,.95); font-family:Montserrat,system-ui,sans-serif; } .ds-nav-brand { font-size:22px; font-weight:800; letter-spacing:-.025em; color:#1F2933; } .ds-nav-links { display:flex; gap:32px; } .ds-nav-links a { font-size:13px; font-weight:700; color:#1F2933; text-decoration:none; transition:color .3s; } .ds-nav-links a:hover { color:#8A6400; } .ds-nav-links a:focus-visible { outline:3px solid #111111; outline-offset:4px; border-radius:4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'Alveare di Pieve",
+    "overview": "CREA 20072 è un alveare: tante persone diverse (genitori, amici, vicini) che lavorano insieme e producono qualcosa di dolce per tutto il quartiere. Il sito deve sembrare fatto da loro, non da un'agenzia. Il miele è l'unico colore della marca e segna i momenti in cui si agisce o ci si ritrova: prenotare, seguire, scrivere, la data del prossimo evento. Tutto il resto è carta bianca, inchiostro scuro e soprattutto le foto vere degli eventi: il falò di Sant'Antonio, il cinema sotto le stelle, lo schiuma party, i bambini alla festa di Natale.\n\nIl tono è caldo e familiare. Chi arriva è un genitore con il telefono in mano, spesso dal link di un gruppo WhatsApp: deve capire in cinque secondi cos'è CREA, qual è il prossimo appuntamento e come prenotare. La densità è bassa, i testi sono brevi e diretti, l'interfaccia è morbida (angoli arrotondati, bottoni a pillola) ma senza decorazioni: niente glow, sfumature, emoji nell'interfaccia o righe di icone tutte uguali.\n\nQuesto documento descrive lo stato desiderato. Alcune regole (testo scuro sul miele, foto vere in primo piano, testo a 16px) non sono ancora applicate nel codice di index.html: dove codice e DESIGN.md divergono, vale il DESIGN.md.",
+    "keyCharacteristics": [
+      "Un solo accento, il miele (#E3A500), sempre con testo scuro sopra.",
+      "Le foto degli eventi di CREA sono il materiale principale della pagina, non un dettaglio dentro le schede.",
+      "Un solo carattere, Montserrat, con grandi titoli 800 e testo 400 leggibile.",
+      "Superfici piatte separate da tono (bianco / carta d'alveare / notte), non da ombre e bordi.",
+      "Mobile first: barra \"Prenota\" fissa in basso, prenotazione via WhatsApp con messaggio già scritto."
+    ],
+    "rules": [
+      { "name": "The Dark-on-Honey Rule", "body": "Sul miele si scrive sempre in Inchiostro Notte (#111111), mai in bianco. Vale per bottoni, filtri attivi, badge data, banner. Il bianco sul miele è 2,2:1 e fallisce WCAG AA.", "section": "colors" },
+      { "name": "The One Honey Rule", "body": "Il miele occupa al massimo il 10% di una schermata. Se tutto è giallo, niente è un invito. Le eccezioni sono un solo banner pieno per pagina (il banner social su mobile) e il numero della community.", "section": "colors" },
+      { "name": "The Full Ink Rule", "body": "Il testo da leggere è in Ardesia piena. Il grigio (#555, #9CA3AF) per i paragrafi fa sembrare la pagina sbiadita e su bianco scende sotto 4,5:1.", "section": "colors" },
+      { "name": "The No Category Rainbow Rule", "body": "Le categorie (famiglie, tradizioni, spettacoli) non hanno un colore proprio: niente blu, arancio o viola. Si distinguono per la parola, scritta in un chip bianco o miele.", "section": "colors" },
+      { "name": "The Two-Line Title Rule", "body": "Nessun titolo supera due righe, a nessuna larghezza. Si accorciano le parole prima di ridurre la dimensione. L'hero attuale va ridotto (per esempio \"Non aspettiamo. Lo organizziamo.\").", "section": "typography" },
+      { "name": "The Few Capitals Rule", "body": "Il maiuscolo è per i titoli e per le etichette brevi (date, categorie). Sottotitoli, slogan e frasi di servizio (\"La nostra storia, un evento alla volta\", \"Scorri per esplorare\") vanno in minuscolo normale, a dimensione leggibile.", "section": "typography" },
+      { "name": "The 16px Floor Rule", "body": "Il testo da leggere parte da 16px. Le scritte a 9, 10 e 11px vanno eliminate o portate a 12px se sono etichette.", "section": "typography" },
+      { "name": "The Real Photos First Rule", "body": "Le foto degli eventi di CREA sono il contenuto principale. L'hero usa una foto vera di un evento CREA (non una texture o un'immagine stock). Ogni card dell'archivio mostra una foto dell'evento, non solo la locandina. Le gallerie non restano chiuse nelle schede: almeno una selezione di foto è visibile nella pagina.", "section": "layout" },
+      { "name": "The Never Empty Rule", "body": "Quando non c'è un evento in programma la pagina non mostra un riquadro vuoto: l'hero mantiene un'azione (seguire su WhatsApp/Instagram) e la sezione eventi apre con l'ultimo evento e le sue foto.", "section": "layout" },
+      { "name": "The Flat-At-Rest Rule", "body": "Card, bottoni e badge sono piatti quando nessuno li tocca. L'ombra compare solo al passaggio del mouse o su elementi fissi. Niente glow colorati (l'ombra miele sotto i bottoni va tolta).", "section": "elevation" },
+      { "name": "The One Blur Rule", "body": "La sfocatura dello sfondo (backdrop-blur) è ammessa solo sulla barra di navigazione. Niente effetto vetro su badge, card o bottoni.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do scrivere in Inchiostro Notte (#111111) su ogni fondo miele: bottoni, filtri attivi, badge data.",
+      "Do usare Miele Inchiostro (#8A6400) quando il miele deve essere testo su fondo chiaro.",
+      "Do mettere le foto vere degli eventi CREA in primo piano: nell'hero, nelle card dell'archivio e in una selezione visibile della galleria.",
+      "Do mantenere ogni titolo entro due righe e il testo da leggere ad almeno 16px.",
+      "Do dare a ogni schermata una sola azione principale, con un bottone pieno miele.",
+      "Do rispettare prefers-reduced-motion: chi lo chiede vede il contenuto subito, senza dissolvenze né sollevamenti.",
+      "Do rendere ogni elemento cliccabile un vero button o a, raggiungibile e attivabile da tastiera.",
+      "Do mostrare sempre un'azione nell'hero, anche quando non ci sono eventi in programma."
+    ],
+    "donts": [
+      "Don't usare testo bianco sul miele (#FFFFFF su #E3A500 è 2,2:1).",
+      "Don't usare foto stock o immagini generiche (Unsplash, texture) al posto delle foto degli eventi CREA.",
+      "Don't colorare le categorie con blu, arancio o viola.",
+      "Don't usare emoji nell'interfaccia (✅, ❌, 🐝, 🔥 nei bottoni o nei messaggi del form).",
+      "Don't costruire sezioni con righe di card identiche con un'icona in cima e numeri 01–10: il Decalogo è una lista di frasi, va trattato come tale.",
+      "Don't usare grigi più chiari di #6B7280 su fondo bianco o carta.",
+      "Don't mettere ombre colorate (glow miele) o sfumature su bottoni e card.",
+      "Don't scrivere etichette sotto i 12px o frasi intere in maiuscolo spaziato."
+    ]
+  }
+}
