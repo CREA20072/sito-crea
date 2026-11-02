@@ -5,11 +5,11 @@
     "whatsapp": "340 2231735"
   },
   "hero": {
-    "title": "Non aspettiamo che succeda qualcosa. La organizziamo.",
+    "title": "Non aspettiamo. Lo organizziamo.",
     "subtitle": "Eventi, cultura e momenti per famiglie e cittadini che vogliono vivere davvero Pieve Emanuele.",
-    "cta": "Guarda cosa stiamo preparando 🔥",
-    "bg": "https://res.cloudinary.com/daxrdik7k/image/upload/v1774195203/s1pxtzc5u48htbchgsae.png",
-    "overlay": 50,
+    "cta": "Guarda cosa stiamo preparando",
+    "bg": "https://res.cloudinary.com/daxrdik7k/image/upload/v1791408193/lp91ssuvkzq6e6hh4a5a.jpg",
+    "overlay": 60,
     "height": "alta"
   },
   "about": {
@@ -128,7 +128,7 @@
       "place": "",
       "prices": "",
       "wa": "",
-      "n": "Sold Out!",
+      "n": "",
       "desc": "Lo Schiuma Party più divertente dell'estate!",
       "fullDesc": "Il 4 luglio arriva l'evento più fresco dell'estate: l'Associazione CREA e il Bar ComeTe insieme per un imperdibile Schiuma Party! Tra baby dance, musica e ottimi panini con la salamella, il divertimento è assicurato per grandi e piccini!",
       "img": "schiuma-party-2026.webp",
@@ -139,7 +139,8 @@
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1791408193/lp91ssuvkzq6e6hh4a5a.jpg",
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1791408131/cf51jr8labm4uewq3k0u.jpg",
         "https://res.cloudinary.com/daxrdik7k/video/upload/v1791408067/pwsu1yhmc3lsbyijwil4.mp4"
-      ]
+      ],
+      "soldout": true
     },
     {
       "id": 8,
@@ -199,7 +200,7 @@
       "place": "",
       "prices": "",
       "wa": "",
-      "n": "Sold Out!",
+      "n": "",
       "desc": "Un pomeriggio di magia!",
       "fullDesc": "Uno spettacolo magico per famiglie con il Mago Daniel, dove l'impossibile è diventato realtà e lo stupore garantito per grandi e piccoli.",
       "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1772755721/jygwa101wsclp7xir1sd.png",
@@ -210,7 +211,8 @@
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772753508/kynq1oyoat1oe9gidxjr.jpg",
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772753572/wowyxkwfhoyfmvxl4ltz.jpg",
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772753577/t49eoie7ss1gqtqmrnvs.jpg"
-      ]
+      ],
+      "soldout": true
     },
     {
       "id": 1,
@@ -266,7 +268,7 @@
       "place": "",
       "prices": "",
       "wa": "",
-      "n": "Sold Out!",
+      "n": "",
       "desc": "Il Cinema in Auditorium!",
       "fullDesc": "90 minuti di divertimento per i piccoli con K-Pop Demon Hunters, e meritato relax per i genitori!",
       "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1772753844/jbbrs7eheaeitwtvq1da.jpg",
@@ -277,7 +279,8 @@
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772751998/cdsa0k7rfmwb8gnuoed8.jpg",
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772751625/runxo4bsa1jokcxii166.jpg",
         "https://res.cloudinary.com/daxrdik7k/image/upload/v1772751591/f7dlgplnmpgybl6y5mq2.jpg"
-      ]
+      ],
+      "soldout": true
     },
     {
       "id": 4,
@@ -305,7 +308,7 @@
   ],
   "community": {
     "count": "250+",
-    "caption": "cittadini attivi nella nostra community.<br>Unisciti all'alveare! 🐝",
+    "caption": "cittadini attivi nella nostra community.<br>Unisciti all'alveare!",
     "bannerTitle": "Non perderti il prossimo evento!",
     "bannerText": "Seguici per scoprire in anteprima le iniziative di CREA 20072."
   },

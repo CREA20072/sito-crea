@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-10-27T13:55:28.957Z",
+        "reason": "Claude: #lightbox-img ha src vuoto di proposito, viene riempito via JS all'apertura della foto (già così nel sito originale)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-10-27T13:55:45.064Z",
+        "reason": "Claude: Montserrat è il font del marchio CREA fissato in DESIGN.md"
+      }
+    ]
+  }
+}

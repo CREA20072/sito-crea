@@ -32,6 +32,8 @@
   .field { margin-bottom:1rem; }
   .field > label, .lbl { display:block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:.4rem; }
   .field input, .field textarea, .field select { width:100%; padding:.7rem .9rem; border:2px solid var(--gray-mid); border-radius:10px; background:white; transition:border-color .15s; }
+  .check { display:flex; gap:.75rem; align-items:flex-start; margin:1rem 0 1.25rem; padding:.9rem 1rem; border:2px solid var(--gray-mid); border-radius:10px; cursor:pointer; line-height:1.45; }
+  .check input { width:1.25rem; height:1.25rem; margin-top:.1rem; flex-shrink:0; accent-color:var(--honey); }
   .field input:focus, .field textarea:focus, .field select:focus { outline:none; border-color:var(--honey); }
   .field.invalid input { border-color:var(--danger); background:var(--danger-soft); }
   .field .help { font-size:.75rem; color:var(--muted); margin-top:.3rem; line-height:1.5; }
@@ -237,6 +239,7 @@
               <div class="field"><label for="e-time">Ora</label><input id="e-time" data-k="time" type="time"></div>
             </div>
             <div class="preview-line" id="e-preview"></div>
+            <label class="check"><input type="checkbox" id="e-soldout" data-k="soldout"> <span><strong>Sold out</strong> — mostra la scritta «Sold out» sull'evento. Se l'evento è in programma, al posto del bottone «Prenota» compare «Sold out».</span></label>
             <div class="row" style="--cols:3">
               <div class="field"><label for="e-place">Luogo</label><input id="e-place" data-k="place" placeholder="Piazza della Chiesa"></div>
               <div class="field"><label for="e-prices">Contributo</label><input id="e-prices" data-k="prices" placeholder="10€ – spettacolo + merenda"></div>
@@ -255,7 +258,7 @@
                 <div class="field"><label for="e-wa">WhatsApp diverso dal solito</label><input id="e-wa" data-k="wa" placeholder="vuoto = numero predefinito"><div class="help">Solo se questo evento usa un altro numero. Il predefinito si imposta in Impostazioni.</div></div>
               </div>
               <div class="row">
-                <div class="field"><label for="e-n">Nota</label><input id="e-n" data-k="n" placeholder="Sold Out! · 150+ partecipanti"><div class="help">Badge nella scheda dell'evento passato.</div></div>
+                <div class="field"><label for="e-n">Nota</label><input id="e-n" data-k="n" placeholder="150+ partecipanti"><div class="help">Badge nella scheda dell'evento passato. Per il sold out usa la casella in alto.</div></div>
                 <div class="field"><label for="e-d">Etichetta mese</label><input id="e-d" data-k="d" placeholder="automatica"><div class="help">Lascia vuoto per usare quella calcolata dalla data.</div></div>
               </div>
             </details>
@@ -389,7 +392,7 @@ const SITE_URL = location.protocol.startsWith('http') ? location.origin + '/' : 
 const VIDEO_T  = 'f_mp4,vc_h264,ac_aac,q_auto,w_1280,h_1280,c_limit';
 const AREAS    = ['eventi', 'testi', 'impostazioni'];
 const TAGS     = { famiglie: 'Famiglie', tradizioni: 'Tradizioni', spettacoli: 'Spettacoli' };
-const EVENT_DEFAULTS = { date:'', time:'', tag:'famiglie', t:'', sub:'', place:'', prices:'', wa:'', n:'', desc:'', fullDesc:'', img:'', gallery:[] };
+const EVENT_DEFAULTS = { date:'', time:'', tag:'famiglie', t:'', sub:'', place:'', prices:'', wa:'', n:'', soldout:false, desc:'', fullDesc:'', img:'', gallery:[] };
 const EVENT_KEYS = ['id','date','time','tag','t','sub','place','prices','wa','n','desc','fullDesc','img','imgPos','gallery','d'];
 
 let OWNER = '', REPO = '', TOKEN = '', SHA = '', DATA = null;
@@ -790,7 +793,7 @@ function newEvent() {
 function openEditor(id) {
   _current = id;
   const e = cur(); if (!e) return;
-  document.querySelectorAll('#ev-editor [data-k]').forEach(el => { el.value = e[el.dataset.k] ?? ''; });
+  document.querySelectorAll('#ev-editor [data-k]').forEach(el => { if (el.type === 'checkbox') el.checked = !!e[el.dataset.k]; else el.value = e[el.dataset.k] ?? ''; });
   setRich('e-fulldesc', e.fullDesc);
   document.querySelectorAll('#ev-editor .invalid').forEach(f => f.classList.remove('invalid'));
   $('ev-editor').querySelector('details.more').open = !!(e.sub || e.wa || e.n || e.d);
@@ -820,7 +823,7 @@ function bindEditor() {
     const e = cur(); if (!e) return;
     const k = ev.target.dataset?.k;
     if (k) {
-      e[k] = ev.target.value;
+      e[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value;
       ev.target.closest('.field')?.classList.remove('invalid');
       if (['t', 'date', 'time', 'd'].includes(k)) updatePreview();
     } else if (ev.target.id === 'e-fulldesc') e.fullDesc = ev.target.innerHTML;
