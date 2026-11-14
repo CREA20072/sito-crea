@@ -102,6 +102,22 @@
   },
   "events": [
     {
+      "id": 12,
+      "date": "2026-11-28",
+      "time": "",
+      "tag": "famiglie",
+      "t": "CineMerenda!",
+      "sub": "",
+      "place": "Auditorium",
+      "prices": "7",
+      "wa": "",
+      "n": "",
+      "desc": "Una Cinemerenda speciale per grandi e piccoli!",
+      "fullDesc": "<span style=\"color: rgb(0, 0, 0);\">Un pomeriggio di avventure e risate con </span><span style=\"color: rgb(0, 0, 0);\">Toy Story 5</span><span style=\"color: rgb(0, 0, 0);\">, tra popcorn e voglia di stare insieme.</span>",
+      "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1794663314/bkfwyo69hmeodpw8ulcq.png",
+      "gallery": []
+    },
+    {
       "id": 11,
       "date": "2026-10-31",
       "time": "17:30",
