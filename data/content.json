@@ -102,6 +102,24 @@
   },
   "events": [
     {
+      "id": 13,
+      "date": "2026-12-21",
+      "time": "17:00",
+      "tag": "tradizioni",
+      "t": "Festa di Natale 2026",
+      "sub": "",
+      "place": "",
+      "prices": "",
+      "wa": "",
+      "n": "",
+      "desc": "Un pomeriggio speciale per grandi e piccini!",
+      "fullDesc": "Un pomeriggio di festa dedicato ai più piccoli, con merenda, musiche natalizie e l'arrivo a sorpresa di Babbo Natale che ha portato doni per tutti! (con una piccola intrusione del Grinch!)",
+      "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1798308079/rdgclasganrkbtphvgja.png",
+      "gallery": [
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798308092/ysbixtxn0so2snlwyrmn.jpg"
+      ]
+    },
+    {
       "id": 12,
       "date": "2026-11-28",
       "time": "",
