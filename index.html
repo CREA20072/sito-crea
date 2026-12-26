@@ -197,6 +197,14 @@
         #lightbox-next  { right:1.25rem; top:50%; transform:translateY(-50%); width:3rem; height:3rem; display:none; }
         #lightbox-close:hover, #lightbox-prev:hover, #lightbox-next:hover { background:rgba(255,255,255,.3); }
 
+        /* Ape: vola da un titolo all'altro e si posa, non copre i testi */
+        #ape { position:absolute; top:0; left:0; z-index:40; width:46px; height:40px; pointer-events:none; visibility:hidden; will-change:transform; }
+        @media(min-width:768px){ #ape { width:62px; height:54px; } }
+        #ape svg { width:100%; height:100%; overflow:visible; display:block; }
+        #ape .ala { transform-origin:30px 27px; }
+        #ape.vola .ala { animation:ala .11s ease-in-out infinite alternate; }
+        @keyframes ala { from { transform:rotate(12deg); } to { transform:rotate(-38deg) scaleY(.8); } }
+
         @media (prefers-reduced-motion: reduce) {
             body { scroll-behavior:auto; }
             .fade-up { opacity:1; transform:none; transition:none; }
@@ -293,6 +301,20 @@
         <button id="lightbox-next" onclick="event.stopPropagation();moveLightbox(1)" aria-label="Foto successiva" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
 
+    <!-- APE (come nel logo) -->
+    <div id="ape" aria-hidden="true">
+        <svg viewBox="0 0 64 56" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <g stroke="#fff" stroke-width="7"><circle cx="15" cy="30" r="9"/><path d="M24 29C34 24 52 33 57 51C42 54 25 47 24 29Z"/><path d="M5 23C5 14 11 10 16 10S27 14 27 23Z"/></g>
+            <path class="ala" d="M29 28C27 14 36 3 47 4C58 6 54 20 29 28Z" fill="#D9D9D9" stroke="#111" stroke-width="2.6"/>
+            <path d="M24 29C34 24 52 33 57 51C42 54 25 47 24 29Z" fill="#E3A500" stroke="#111" stroke-width="2.6"/>
+            <path d="M38 30C38 36 34 41 29 43M47 36C47 42 43 47 38 50" stroke="#111" stroke-width="4"/>
+            <circle cx="15" cy="30" r="9" fill="#E3A500" stroke="#111" stroke-width="2.6"/>
+            <circle cx="12" cy="31" r="1.9" fill="#111"/>
+            <path d="M6 23C6 15 11 11 16 11S26 15 26 23Z" fill="#E07F3A" stroke="#111" stroke-width="2.4"/>
+            <path d="M3 23.5H28M16 11V17" stroke="#111" stroke-width="2.6"/>
+        </svg>
+    </div>
+
     <!-- HERO -->
     <section id="hero-section" class="relative h-[85vh] md:h-[90vh] flex items-center justify-center text-center text-white bg-black">
         <div id="hero-bg" class="absolute inset-0 bg-cover bg-center"></div>
@@ -353,7 +375,7 @@
     <section id="archivio" class="section-padding bg-crea-soft">
         <div class="container mx-auto px-5 md:px-6">
             <div class="text-center">
-                <h2 class="text-3xl md:text-5xl font-bold uppercase tracking-tight headline-strong mb-4 text-black">I momenti di comunità</h2>
+                <h2 id="archivio-title" class="text-3xl md:text-5xl font-bold uppercase tracking-tight headline-strong mb-4 text-black">I momenti di comunità</h2>
                 <p class="section-sub mb-10">La nostra storia, un evento alla volta</p>
                 <div id="filter-bar" class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filtra per categoria"></div>
                 <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left"></div>
@@ -389,7 +411,7 @@
                     <div class="hidden lg:block text-sm mt-12" style="color:var(--night-muted)">&copy; <span class="js-year">2026</span> CREA 20072 – Progetto Indipendente – Pieve Emanuele (MI)</div>
                 </div>
                 <div class="bg-white/5 p-8 md:p-10 rounded-3xl border border-white/10">
-                    <h3 class="text-2xl font-bold mb-2 headline-strong">Scrivici un messaggio</h3>
+                    <h3 id="form-title" class="text-2xl font-bold mb-2 headline-strong">Scrivici un messaggio</h3>
                     <p class="text-base mb-6" style="color:var(--night-muted)">Ti risponderemo il prima possibile.</p>
                     <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
                         <div><label class="block label-crea mb-2" style="color:var(--night-muted)" for="nome">Nome</label><input type="text" id="nome" name="nome" required class="form-input" placeholder="Il tuo nome"></div>
@@ -471,6 +493,62 @@
             return u.replace('/upload/', `/upload/so_0,f_auto,q_auto${w ? ',w_' + w : ''}/`)
                     .replace(/\.(mp4|mov|webm)(\?.*)?$/i, '.jpg');
         }
+        /* ── APE ──
+         * Si posa sul titolo più vicino e vola al successivo mentre si scorre. Lavora solo durante il volo. */
+        function startBee() {
+            const bee = document.getElementById('ape');
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const perches = ['hero-title', 'about-title', 'decalogo-title', 'featured-heading', 'msb-title', 'archivio-title', 'sp-count', 'form-title']
+                .map(id => document.getElementById(id)).filter(Boolean);
+            // Punto d'appoggio: sopra l'ultima lettera della prima riga del titolo
+            const spot = el => {
+                const r = document.createRange(); r.selectNodeContents(el);
+                const line = [...r.getClientRects()].find(b => b.width > 1);
+                if (!line) return null;
+                return { el, x: Math.min(line.right - bee.offsetWidth * .55, document.documentElement.clientWidth - bee.offsetWidth - 4),
+                         y: line.top + scrollY + line.height * .24 - bee.offsetHeight * .95 };
+            };
+            let pos = null, on = null, raf = 0;
+            const put = (x, y, dir, tilt) => { pos = { x, y }; bee.style.transform = `translate(${x}px,${y}px) scaleX(${dir}) rotate(${tilt}deg)`; };
+            const nearest = () => {
+                const mid = scrollY + innerHeight * .42;
+                return perches.map(spot).filter(p => p && p.y > scrollY - 20 && p.y < scrollY + innerHeight * .9)
+                    .sort((a, b) => Math.abs(a.y - mid) - Math.abs(b.y - mid))[0];
+            };
+            const fly = to => {
+                cancelAnimationFrame(raf);
+                on = to.el;
+                const from = { ...pos };
+                // Se è rimasta fuori schermo rientra dal bordo più vicino
+                from.y = Math.max(scrollY - 60, Math.min(from.y, scrollY + innerHeight + 20));
+                const dx = to.x - from.x, dy = to.y - from.y, dist = Math.hypot(dx, dy);
+                const ms = Math.min(1900, 700 + dist * 1.1), dir = dx > 0 ? -1 : 1, t0 = performance.now();
+                const w = document.documentElement.clientWidth - bee.offsetWidth;
+                const side = Math.max(0, Math.min(w, to.x > w / 2 ? to.x - w * .45 : to.x + w * .45));   // curva larga
+                bee.classList.add('vola');
+                const step = now => {
+                    const k = Math.min(1, Math.max(0, (now - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, q = 1 - e;
+                    const x = q * q * from.x + 2 * q * e * side + e * e * to.x;
+                    const y = q * q * from.y + 2 * q * e * (from.y + dy * .5) + e * e * to.y + Math.sin(k * 16) * 7 * (1 - k);
+                    const vx = 2 * q * (side - from.x) + 2 * e * (to.x - side);
+                    put(x, y, k > .97 ? 1 : (Math.abs(vx) < 8 ? dir : vx > 0 ? -1 : 1), 10 * Math.sin(Math.PI * k));
+                    if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; bee.classList.remove('vola'); put(to.x, to.y, 1, 0); }
+                };
+                raf = requestAnimationFrame(step);
+            };
+            const first = spot(perches[0]);
+            if (still) { put(first.x, first.y, 1, 0); bee.style.visibility = 'visible'; on = perches[0]; }
+            else {
+                put(-70, scrollY + innerHeight * .3, 1, 0); bee.style.visibility = 'visible';
+                let wait;
+                const look = () => { const p = nearest(); if (p && p.el !== on) fly(p); };
+                addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(look, 120); }, { passive: true });
+                look();
+            }
+            // Se la pagina cambia altezza (filtri, rotazione) resta sul suo titolo
+            new ResizeObserver(() => { if (!raf && on) { const p = spot(on); if (p) put(p.x, p.y, 1, 0); } }).observe(document.body);
+        }
+
         /* srcset responsive: il telefono scarica la variante piccola, il desktop quella grande.
          * Solo per immagini Cloudinary; per altre sorgenti restituisce stringa vuota. */
         function srcsetAttr(u, widths, sizes) {
@@ -765,6 +843,9 @@
                 document.getElementById('hero-subtitle').innerHTML = D.hero.subtitle;  // HTML dall'editor ricco dell'admin
                 document.getElementById('hero-cta').innerText      = D.hero.cta;
                 document.getElementById('hero-bg').style.backgroundImage = `url('${cld(D.hero.bg, 1600)}')`;
+                // L'ape parte a pagina caricata, quando i titoli hanno finito di comparire
+                const beeSoon = () => setTimeout(startBee, 1100);
+                document.readyState === 'complete' ? beeSoon() : addEventListener('load', beeSoon, { once: true });
                 // Overlay
                 const overlayEl = document.getElementById('hero-overlay');
                 if (overlayEl) overlayEl.style.opacity = ((D.hero.overlay ?? 65) / 100).toFixed(2);
