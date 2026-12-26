@@ -102,6 +102,24 @@
   },
   "events": [
     {
+      "id": 13,
+      "date": "2026-12-21",
+      "time": "17:00",
+      "tag": "tradizioni",
+      "t": "Festa di Natale 2026",
+      "sub": "",
+      "place": "Oratorio Paolo VI",
+      "prices": "",
+      "wa": "",
+      "n": "",
+      "desc": "Un pomeriggio speciale per grandi e piccini!",
+      "fullDesc": "Un pomeriggio di festa dedicato ai più piccoli, con merenda, musiche natalizie e l'arrivo a sorpresa di Babbo Natale che ha portato doni per tutti! (con una piccola intrusione del Grinch!)",
+      "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1798308079/rdgclasganrkbtphvgja.png",
+      "gallery": [
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798308092/ysbixtxn0so2snlwyrmn.jpg"
+      ]
+    },
+    {
       "id": 12,
       "date": "2026-11-28",
       "time": "",
@@ -115,7 +133,12 @@
       "desc": "Una Cinemerenda speciale per grandi e piccoli!",
       "fullDesc": "<span style=\"color: rgb(0, 0, 0);\">Un pomeriggio di avventure e risate con </span><span style=\"color: rgb(0, 0, 0);\">Toy Story 5</span><span style=\"color: rgb(0, 0, 0);\">, tra popcorn e voglia di stare insieme.</span>",
       "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1794663314/bkfwyo69hmeodpw8ulcq.png",
-      "gallery": []
+      "gallery": [
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798307090/wiqnglqbyxczoaqrbaqg.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798307185/ucs7rilnprse3ktlf5rq.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798307094/e6xt3loxsf8htk8dlxre.jpg",
+        "https://res.cloudinary.com/daxrdik7k/video/upload/v1798307871/f7zzl6w3nl01bsppn3j8.mov"
+      ]
     },
     {
       "id": 11,
@@ -131,7 +154,23 @@
       "desc": "Una serata spaventosa!",
       "fullDesc": "<span style=\"color: rgb(75, 85, 99);\">Dolcetto o scherzetto? Una sfilata in maschera per terrorizzare le vie di Pieve Emanuele e una degna conclusione al Bar ComeTe tra musica e buon cibo!</span>",
       "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1793036930/ktn1cxrduaqf4rimdu5l.png",
-      "gallery": []
+      "gallery": [
+        "https://res.cloudinary.com/daxrdik7k/video/upload/v1798306884/sjmrwgmynpiagnvq7p7o.mp4",
+        "https://res.cloudinary.com/daxrdik7k/video/upload/v1798306889/vixfllxkr59zlim7ia7d.mp4",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306928/rqnkujvz5krknmk4kwov.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306931/lakvfdr5tjzomjzqny3r.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306934/inligaa94n43bnw70hhs.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306937/wrnkbak6bkodcnrjr68j.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306948/yrcsqlm9imqal3pcf6tx.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306949/mcymh2gwhqchyb5gyuhu.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306949/gk0tb3fmiuc2i7ng0kqi.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306950/hj5eekufutyc513nupgb.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306950/e6fpzgjjvv41o7gzrasb.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306957/rdrca5ibah7xlbxfeboz.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306961/xci1e2lqqmpk5r9i32ev.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306968/bx233jesl8ywunpbxy53.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798307053/gdevizv7jccsqdzpiexw.jpg"
+      ]
     },
     {
       "id": 10,
@@ -148,7 +187,13 @@
       "fullDesc": "<span style=\"color: rgb(0, 0, 0);\">Una serata semplice da vivere insieme: cornetti caldi, qualcosa da bere e tante chiacchiere in compagnia!</span>",
       "img": "https://res.cloudinary.com/daxrdik7k/image/upload/v1791457689/cdp3waw8g92fdkvmt3ey.png",
       "imgPos": "left center",
-      "gallery": []
+      "gallery": [
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306748/xjs91nlq6ch3jsvf35bd.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306752/m81otk26to1rbhcrtyt7.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306760/rsquhhyp5hfhsnalwub6.jpg",
+        "https://res.cloudinary.com/daxrdik7k/image/upload/v1798306782/gt3qdtrbl8k2fgyx660s.jpg",
+        "https://res.cloudinary.com/daxrdik7k/video/upload/v1798306657/awzotzwb8vl6faz3j0yi.mp4"
+      ]
     },
     {
       "id": 9,
@@ -274,9 +319,9 @@
       "date": "2025-12-19",
       "time": "",
       "tag": "famiglie",
-      "t": "Festa di Natale",
+      "t": "Festa di Natale 2025",
       "sub": "",
-      "place": "",
+      "place": "Oratorio Paolo VI",
       "prices": "",
       "wa": "",
       "n": "100+ Bambini",
