@@ -92,7 +92,7 @@ components:
     textColor: "{colors.slate-ink}"
     rounded: "{rounded.card}"
   card-featured:
-    backgroundColor: "{colors.white}"
+    backgroundColor: "{colors.hive-paper}"
     textColor: "{colors.slate-ink}"
     rounded: "{rounded.feature}"
   input-dark:
@@ -115,9 +115,9 @@ components:
 
 CREA 20072 è un alveare: tante persone diverse (genitori, amici, vicini) che lavorano insieme e producono qualcosa di dolce per tutto il quartiere. Il sito deve sembrare fatto da loro, non da un'agenzia. Il miele è l'unico colore della marca e segna i momenti in cui si agisce o ci si ritrova: prenotare, seguire, scrivere, la data del prossimo evento. Tutto il resto è carta bianca, inchiostro scuro e soprattutto **le foto vere degli eventi**: il falò di Sant'Antonio, il cinema sotto le stelle, lo schiuma party, i bambini alla festa di Natale.
 
-Il tono è caldo e familiare. Chi arriva è un genitore con il telefono in mano, spesso dal link di un gruppo WhatsApp: deve capire in cinque secondi cos'è CREA, qual è il prossimo appuntamento e come prenotare. La densità è bassa, i testi sono brevi e diretti, l'interfaccia è morbida (angoli arrotondati, bottoni a pillola) ma senza decorazioni: niente glow, sfumature, emoji nell'interfaccia o righe di icone tutte uguali.
+Il tono è caldo e familiare. Chi arriva è un genitore con il telefono in mano, spesso dal link di un gruppo WhatsApp: deve capire in cinque secondi cos'è CREA, qual è il prossimo appuntamento e come prenotare. La densità è bassa, i testi sono brevi e diretti, l'interfaccia è morbida (angoli arrotondati, bottoni a pillola) ma senza decorazioni: niente glow, sfumature, emoji nell'interfaccia o righe di icone tutte uguali (unica eccezione gli esagoni, vedi "Esagoni d'alveare").
 
-Questo documento descrive lo **stato desiderato**. Alcune regole (testo scuro sul miele, foto vere in primo piano, testo a 16px) non sono ancora applicate nel codice di `index.html`: dove codice e DESIGN.md divergono, vale il DESIGN.md.
+Il restyling è online da dicembre 2026. Questo documento descrive il sito com'è e le regole per le modifiche future: dove codice e DESIGN.md divergono, vale il DESIGN.md.
 
 **Key Characteristics:**
 - Un solo accento, il miele (#E3A500), sempre con testo scuro sopra.
@@ -131,16 +131,16 @@ Questo documento descrive lo **stato desiderato**. Alcune regole (testo scuro su
 Una palette d'alveare: miele, carta chiara e inchiostro notte, con il miele usato poco perché si faccia notare.
 
 ### Primary
-- **Miele d'Alveare** (#E3A500): bottoni principali (Prenota, Invia, Seguici), filtro attivo, badge data, il numero della community. Mai come colore del testo su sfondo chiaro: lì il contrasto è 2,2:1.
+- **Miele d'Alveare** (#E3A500): bottoni principali (Prenota, Invia, Seguici), filtro attivo, badge data, il numero della community. Mai come colore del testo su sfondo chiaro, dove il contrasto è 2,2:1. Unica eccezione voluta: i numeri del Decalogo.
 - **Miele Scuro** (#C28D00): stato hover e premuto dei bottoni miele.
 - **Miele Inchiostro** (#8A6400): quando serve il miele *come testo* su bianco o carta (date nelle card, link evidenziati). Contrasto 5,4:1 su bianco.
-- **Velo di Miele** (#FFF8E6): sfondo tenue per evidenziare (hover delle card del decalogo, badge "partecipanti"). Il testo sopra resta Ardesia o Miele Inchiostro.
+- **Velo di Miele** (#FFF8E6): sfondo tenue per evidenziare (hover delle opzioni di prenotazione, badge "partecipanti"). Il testo sopra resta Ardesia o Miele Inchiostro.
 
 ### Neutral
 - **Inchiostro Notte** (#111111): testo su tutti i fondi miele (8,7:1) e sfondo della sezione community.
 - **Ardesia** (#1F2933): tutto il testo corrente, i titoli e le descrizioni su fondi chiari (14,8:1 su bianco).
 - **Ardesia Tenue** (#6B7280): solo note secondarie su bianco (4,8:1). È il grigio più chiaro ammesso su fondo chiaro.
-- **Carta d'Alveare** (#F7F7F7): fondo alternato delle sezioni (Decalogo) per separare senza righe.
+- **Carta d'Alveare** (#F7F7F7): fondo alternato delle sezioni (Decalogo, archivio) e dell'evento in evidenza, per separare senza righe.
 - **Bianco** (#FFFFFF): fondo principale, card.
 - **Notte** (#000000): footer e contatti.
 - **Notte Tenue** (#A1A1AA): testo secondario su fondi notte (8,2:1).
@@ -170,7 +170,7 @@ Una palette d'alveare: miele, carta chiara e inchiostro notte, con il miele usat
 - **Label** (700, 0.75rem, 0.08em, maiuscolo ammesso): solo date, categorie e nomi dei campi del form. Mai sotto 12px.
 
 ### Named Rules
-**The Two-Line Title Rule.** Nessun titolo supera due righe, a nessuna larghezza. Si accorciano le parole prima di ridurre la dimensione. L'hero attuale va ridotto (per esempio "Non aspettiamo. Lo organizziamo.").
+**The Two-Line Title Rule.** Nessun titolo supera due righe, a nessuna larghezza. Si accorciano le parole prima di ridurre la dimensione. Il titolo scelto per l'hero è "Non aspettiamo. Lo organizziamo.".
 
 **The Few Capitals Rule.** Il maiuscolo è per i titoli e per le etichette brevi (date, categorie). Sottotitoli, slogan e frasi di servizio ("La nostra storia, un evento alla volta", "Scorri per esplorare") vanno in minuscolo normale, a dimensione leggibile.
 
@@ -180,14 +180,14 @@ Una palette d'alveare: miele, carta chiara e inchiostro notte, con il miele usat
 
 Contenitore centrato largo fino a 1280px, con margini laterali di 20px su mobile e 24px da tablet in su. Lo spazio tra le sezioni cresce con lo schermo: 40px su mobile, 80px su tablet, 120px su desktop. Lo spazio dentro una sezione è sempre più piccolo di quello tra le sezioni.
 
-Su mobile le griglie diventano una colonna. Fa eccezione il Decalogo, che diventa un carosello a scorrimento orizzontale (card larghe 82% dello schermo). Il carosello deve mostrare chiaramente che continua: l'ultima card visibile è tagliata e ci sono frecce da almeno 44px. Sotto i 1024px compare la barra fissa in basso con il prossimo evento e il bottone Prenota. Il footer lascia spazio sotto (144px) perché la barra non copra il form.
+Su mobile le griglie diventano una colonna, Decalogo compreso. Fa eccezione la striscia di foto "Dai nostri eventi", che scorre di lato: l'ultima foto visibile è tagliata, così si capisce che continua. Sotto i 1024px compare la barra fissa in basso con il prossimo evento e il bottone Prenota. Il footer lascia spazio sotto (144px) perché la barra non copra il form.
 
 Breakpoint: 640px (sm), 768px (md), 1024px (lg), come Tailwind.
 
 ### Named Rules
-**The Real Photos First Rule.** Le foto degli eventi di CREA sono il contenuto principale. L'hero usa una foto vera di un evento CREA (non una texture o un'immagine stock). Ogni card dell'archivio mostra una foto dell'evento, non solo la locandina. Le gallerie non restano chiuse nelle schede: almeno una selezione di foto è visibile nella pagina.
+**The Real Photos First Rule.** Le foto degli eventi di CREA sono il contenuto principale. L'hero usa una foto vera di un evento CREA (non una texture o un'immagine stock). Le card dell'archivio mostrano sempre la locandina, mai una foto della galleria. Le gallerie non restano chiuse nelle schede: una selezione di foto è visibile nella striscia "Dai nostri eventi".
 
-**The Never Empty Rule.** Quando non c'è un evento in programma la pagina non mostra un riquadro vuoto: l'hero mantiene un'azione (seguire su WhatsApp/Instagram) e la sezione eventi apre con l'ultimo evento e le sue foto.
+**The Never Empty Rule.** Quando non c'è un evento in programma la pagina non mostra un riquadro vuoto: il riquadro in evidenza sparisce e il bottone dell'hero porta all'archivio. Su mobile restano il banner social e la barra in basso con "Seguici". L'ultimo evento non si ripete in evidenza: è già il primo dell'archivio.
 
 ## Elevation & Depth
 
@@ -207,7 +207,7 @@ Il sistema è piatto. La profondità si ottiene con tre toni di fondo (bianco, c
 
 Forme morbide e amichevoli, scelte una volta: i bottoni e i chip sono pillole piene (999px), le card evento hanno angoli da 20px, l'evento in evidenza 40px, le finestre 28px, i campi del form 12px. Le immagini dentro le card seguono gli angoli della card (overflow nascosto) e in archivio usano un formato costante 4:3 (o quadrato), con `object-position` regolabile dall'admin per non tagliare i volti.
 
-I bordi sottili sono ammessi solo nei campi del form e nei chip non attivi. Card e sezioni si separano con il fondo, non con righe da 1px.
+I bordi sottili sono ammessi solo nei campi del form, nei bottoni secondari, nei chip non attivi e tra le voci del Decalogo. Card e sezioni si separano con il fondo, non con righe da 1px.
 
 ## Components
 
@@ -225,11 +225,11 @@ Pieni, sicuri, facili da premere col pollice.
 
 ### Cards / Containers
 - **Corner Style:** 20px (card evento), 40px (evento in evidenza).
-- **Background:** bianco su sezioni bianche, bianco su Carta d'Alveare nel Decalogo.
+- **Background:** card evento bianche su Carta d'Alveare; evento in evidenza in Carta d'Alveare su fondo bianco, senza etichette sopra il titolo.
 - **Shadow Strategy:** piatte a riposo, vedi Elevation & Depth.
 - **Border:** nessuno; la separazione viene dal fondo della sezione.
 - **Internal Padding:** 16px su mobile, 28px su desktop.
-- **Contenuto della card evento:** foto in alto (in orizzontale su mobile, 112px di larghezza), data in Miele Inchiostro, titolo, una riga di descrizione, numero partecipanti. Tutta la card è un link o un bottone accessibile da tastiera (Invio e Spazio).
+- **Contenuto della card evento:** locandina in alto (a sinistra su mobile, 112px di larghezza), data in Miele Inchiostro, titolo, una riga di descrizione, numero partecipanti. Tutta la card è un link o un bottone accessibile da tastiera (Invio e Spazio).
 
 ### Inputs / Fields
 - **Style:** sul fondo notte del footer, campo #1A1A1A, testo bianco, bordo rgba(255,255,255,0.2), angoli 12px, 16px di padding.
@@ -247,12 +247,29 @@ Il quadratino miele con giorno e mese ("17 / OTT") in alto a sinistra sulla foto
 ### Booking Sheet (signature)
 Il pannello "Prenota il tuo posto": da sotto su mobile, al centro su desktop. Due opzioni grandi (WhatsApp, Email), ognuna con icona su quadrato colorato, nome e una riga di spiegazione. WhatsApp è la prima scelta, perché è il canale delle famiglie. Quando è chiuso non deve ricevere il focus.
 
+### Esagoni d'alveare (signature)
+Esagono miele chiaro (#FCEBB8) con icona in Miele Scuro; al passaggio del mouse diventa Miele con icona Inchiostro Notte. Si usa solo in due punti:
+- **Decalogo:** lista di frasi su due colonne da tablet in su, una su mobile. Ogni voce ha esagono, numero in Miele (#E3A500), titolo e testo, con una riga sottile #E5E7EB sopra.
+- **Comunità, Creatività e Condivisione:** esagono più grande sopra il titolo.
+
+### Striscia di foto
+Cinque foto verticali uguali (4:5, angoli 20px), una per evento, con il nome dell'evento sotto. L'etichetta è "Dai nostri eventi", non "feste". Su mobile scorre di lato. Un tocco apre la galleria.
+
+### Etichetta "Sold out"
+Pillola con fondo Inchiostro Notte e testo Miele, 12px 800 maiuscolo. Compare nelle card, nella scheda dell'evento e al posto del bottone Prenota.
+
+### Barretta miele
+Linea corta (80px per 4px) in Miele, solo sotto il titolo "Perché lo facciamo". Non si ripete nelle altre sezioni.
+
+### Ape (signature)
+Disegno SVG leggero ripreso dal logo, con caschetto arancio (#E07F3A, usato solo qui). Si posa sui titoli e non copre i testi. Sta ferma per chi ha chiesto meno animazioni. Niente 3D.
+
 ## Do's and Don'ts
 
 ### Do:
 - **Do** scrivere in Inchiostro Notte (#111111) su ogni fondo miele: bottoni, filtri attivi, badge data.
-- **Do** usare Miele Inchiostro (#8A6400) quando il miele deve essere testo su fondo chiaro.
-- **Do** mettere le foto vere degli eventi CREA in primo piano: nell'hero, nelle card dell'archivio e in una selezione visibile della galleria.
+- **Do** usare Miele Inchiostro (#8A6400) quando il miele deve essere testo su fondo chiaro (tranne i numeri del Decalogo).
+- **Do** mettere le foto vere degli eventi CREA in primo piano: nell'hero, nella striscia "Dai nostri eventi" e nelle gallerie. Le card dell'archivio usano la locandina.
 - **Do** mantenere ogni titolo entro due righe e il testo da leggere ad almeno 16px.
 - **Do** dare a ogni schermata una sola azione principale, con un bottone pieno miele.
 - **Do** rispettare `prefers-reduced-motion`: chi lo chiede vede il contenuto subito, senza dissolvenze né sollevamenti.
@@ -264,7 +281,7 @@ Il pannello "Prenota il tuo posto": da sotto su mobile, al centro su desktop. Du
 - **Don't** usare foto stock o immagini generiche (Unsplash, texture) al posto delle foto degli eventi CREA.
 - **Don't** colorare le categorie con blu, arancio o viola.
 - **Don't** usare emoji nell'interfaccia (✅, ❌, 🐝, 🔥 nei bottoni o nei messaggi del form).
-- **Don't** costruire sezioni con righe di card identiche con un'icona in cima e numeri 01–10: il Decalogo è una lista di frasi, va trattato come tale.
+- **Don't** costruire sezioni con righe di card identiche con un'icona in cima. Uniche eccezioni volute: gli esagoni del Decalogo, che resta una lista di frasi, e quelli di Comunità, Creatività e Condivisione.
 - **Don't** usare grigi più chiari di #6B7280 su fondo bianco o carta.
 - **Don't** mettere ombre colorate (glow miele) o sfumature su bottoni e card.
 - **Don't** scrivere etichette sotto i 12px o frasi intere in maiuscolo spaziato.
